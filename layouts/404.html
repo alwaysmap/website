@@ -1,7 +1,17 @@
 {{- define "main" -}}
-<div class="FourOhFourCentered">
-    <h1>Page not found</h1>
-    <p>Sorry, that page isn't on this site.</p>
-    <p class="bottom">Please use the navigation menu above, or the <a href="/sitemap">sitemap</a> linked below, to find another page.</p>
-</div>
-{{ end }}
+<section class="not-found">
+    <div class="container-narrow">
+        <h1>Page not found</h1>
+        <p>Sorry, that page isn't on this site.</p>
+        {{- with site.Params.appURL -}}
+        <p>Looking for our custom map printing service? You can open it directly on alwaysmap.app.</p>
+        {{- end -}}
+        <div class="hero-cta">
+            <a href="/" class="btn btn-primary">Back to Home</a>
+            {{- with site.Params.appURL -}}
+            <a href="{{ . }}" class="btn btn-secondary">Visit alwaysmap.app</a>
+            {{- end -}}
+        </div>
+    </div>
+</section>
+{{- end -}}

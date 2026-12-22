@@ -49,6 +49,7 @@
         <link rel="stylesheet" href="{{ $siteCss.RelPermalink }}" />
     </head>
     <body>
+        {{ partial "app-notice.html" . }}
         {{ partial "nav.html" . }}
         <main id="main" role="main" aria-label="Main content">
             {{ block "main" . }}{{ end }}

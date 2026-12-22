@@ -18,6 +18,15 @@
                 {{- end -}}
             </ul>
         </div>
+        {{- with site.Params.appURL -}}
+        <div class="footer-links">
+            <h4>Map Prints</h4>
+            <ul>
+                <li><a href="{{ . }}">Visit alwaysmap.app</a></li>
+            </ul>
+            <p class="footer-note">Our custom life-journey map printing service.</p>
+        </div>
+        {{- end -}}
         <div class="footer-links">
             <h4>Contact</h4>
             <ul>

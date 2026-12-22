@@ -35,6 +35,8 @@
     --bg-primary: #ffffff;
     --bg-secondary: #fafafa;
     --bg-tertiary: #f5f5f5;
+    --bg-notice: #f7f6f2;
+    --awm-pear-text: #556812;
     --text-primary: var(--awm-text-dark);
     --text-secondary: #666666;
     --text-tertiary: #999999;
@@ -52,6 +54,8 @@
         --bg-primary: #1a1a1a;
         --bg-secondary: #222222;
         --bg-tertiary: #2a2a2a;
+        --bg-notice: #242420;
+        --awm-pear-text: #b2cf3a;
         --text-primary: var(--awm-text-light);
         --text-secondary: #cccccc;
         --text-tertiary: #999999;
@@ -160,6 +164,113 @@ strong {
     max-width: 800px;
     margin: 0 auto;
     padding: 0 2rem;
+}
+
+/* =====================================================
+   App Notice Bar (Non-Sticky)
+   ===================================================== */
+.app-notice {
+    background-color: var(--bg-notice);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.55rem 1.5rem;
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.app-notice-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-align: center;
+}
+
+.app-notice-icon {
+    flex-shrink: 0;
+    color: var(--awm-pear-text);
+}
+
+.app-notice-text {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem 0.5rem;
+}
+
+.app-notice-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-block-size: 24px;
+    font-weight: 500;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.app-notice-link-label {
+    text-decoration: underline;
+    text-decoration-color: var(--awm-pear);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s ease;
+}
+
+.app-notice-link:hover {
+    color: var(--awm-vermilion);
+}
+
+.app-notice-link:hover .app-notice-link-label {
+    text-decoration-color: var(--awm-vermilion);
+}
+
+.app-notice-link:focus-visible {
+    outline: 2px solid var(--awm-vermilion);
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+.app-notice-arrow {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.app-notice-link:hover .app-notice-arrow {
+    transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-notice-arrow {
+        transition: none;
+    }
+
+    .app-notice-link:hover .app-notice-arrow {
+        transform: none;
+    }
+}
+
+@media (pointer: coarse) {
+    .app-notice-link {
+        min-block-size: 32px;
+    }
+}
+
+@media (max-width: 640px) {
+    .app-notice {
+        padding: 0.5rem 1rem;
+    }
+
+    .app-notice-icon {
+        display: none;
+    }
 }
 
 /* =====================================================
@@ -482,8 +593,8 @@ strong {
     margin: 0 auto;
     padding: 0 2rem;
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 4rem;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
     margin-bottom: 3rem;
 }
 
@@ -525,6 +636,14 @@ strong {
     color: var(--awm-pear);
 }
 
+.footer-note {
+    font-size: 0.875rem;
+    color: var(--text-tertiary);
+    line-height: 1.5;
+    margin-top: 0.35rem;
+    margin-bottom: 0;
+}
+
 .footer-bottom {
     max-width: 1200px;
     margin: 0 auto;
@@ -535,11 +654,36 @@ strong {
     font-size: 0.9rem;
 }
 
+@media (max-width: 900px) {
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+    }
+}
+
 @media (max-width: 768px) {
     .footer-content {
         grid-template-columns: 1fr;
         gap: 2rem;
     }
+}
+
+/* =====================================================
+   404 Page
+   ===================================================== */
+.not-found {
+    padding: 5rem 0 2rem;
+    text-align: center;
+}
+
+.not-found p {
+    max-width: 540px;
+    margin: 0 auto 1rem;
+    font-size: 1.1rem;
+}
+
+.not-found .hero-cta {
+    margin-top: 1.5rem;
 }
 
 /* =====================================================
