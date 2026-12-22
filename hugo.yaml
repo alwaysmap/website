@@ -2,6 +2,9 @@ baseURL: https://alwaysmap.com/
 languageCode: en-us
 title: AlwaysMap
 enableRobotsTXT: true
+disableKinds:
+  - taxonomy
+  - term
 params:
   description: "Start with the destination you want and map the path to meaningful change."
   ogImage: /og-image.png
